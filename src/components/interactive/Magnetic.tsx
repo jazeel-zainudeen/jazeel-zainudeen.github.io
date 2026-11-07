@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
+import { cn } from "@/lib/utils";
 
 interface MagneticProps {
   children: React.ReactElement<{ className?: string; style?: React.CSSProperties }>;
@@ -54,7 +55,7 @@ export function Magnetic({ children, strength = 0.35, className = "" }: Magnetic
   }, [strength]);
 
   return (
-    <div ref={magneticRef} className={`inline-block ${className}`}>
+    <div ref={magneticRef} className={cn("inline-block", className)}>
       {children}
     </div>
   );

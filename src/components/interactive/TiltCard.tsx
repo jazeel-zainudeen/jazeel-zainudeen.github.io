@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface TiltCardProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
@@ -85,7 +86,7 @@ export function TiltCard({
         transition: "transform 0.4s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.3s ease-out, border-color 0.3s ease-out",
         willChange: "transform",
       }}
-      className={`relative ${className}`}
+      className={cn("relative", className)}
       {...props}
     >
       {/* Specular light sheen: zero re-render direct DOM update */}

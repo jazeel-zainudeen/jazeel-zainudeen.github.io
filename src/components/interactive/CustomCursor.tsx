@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { cn } from "@/lib/utils";
 
 export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -104,14 +105,16 @@ export function CustomCursor() {
     >
       <div
         ref={cursorRef}
-        className={`fixed left-0 top-0 rounded-full bg-foreground will-change-transform transition-[opacity,background-color] duration-150 ease-out ${
+        className={cn(
+          "fixed left-0 top-0 rounded-full bg-foreground will-change-transform transition-[opacity,background-color] duration-150 ease-out",
           cursorText ? "opacity-0" : isHovered ? "h-2 w-2 bg-brand-glow" : "h-1.5 w-1.5"
-        }`}
+        )}
       />
 
       <div
         ref={followerRef}
-        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border will-change-transform transition-[background-color,border-color] duration-200 ease-out ${
+        className={cn(
+          "fixed left-0 top-0 flex items-center justify-center rounded-full border will-change-transform transition-[background-color,border-color] duration-200 ease-out",
           cursorText
             ? "h-20 w-20 border-brand/40 bg-foreground text-background shadow-2xl backdrop-blur-sm"
             : isHovered
@@ -119,7 +122,7 @@ export function CustomCursor() {
             : isClicking
             ? "h-7 w-7 border-foreground/60"
             : "h-9 w-9 border-foreground/25 bg-transparent"
-        }`}
+        )}
       >
         {cursorText && (
           <span className="font-display text-[0.68rem] font-medium text-background select-none motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 duration-150">

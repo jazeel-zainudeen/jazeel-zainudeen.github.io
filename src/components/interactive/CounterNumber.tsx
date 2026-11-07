@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { cn } from "@/lib/utils";
 
 interface CounterNumberProps {
   end: number;
@@ -48,7 +49,7 @@ export function CounterNumber({
   }, [end, duration]);
 
   return (
-    <span ref={counterRef} className={`tabular-nums ${className}`}>
+    <span ref={counterRef} className={cn("tabular-nums", className)}>
       {count}
       {suffix}
     </span>

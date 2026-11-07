@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { cn } from "@/lib/utils";
 
 interface KineticMarqueeProps {
   items: string[];
@@ -83,7 +84,7 @@ export function KineticMarquee({
   return (
     <div
       ref={containerRef}
-      className={`overflow-hidden whitespace-nowrap select-none py-4 ${className}`}
+      className={cn("overflow-hidden whitespace-nowrap select-none py-4", className)}
     >
       <div ref={trackRef} className="inline-flex items-center gap-8 will-change-transform">
         {repeatedItems.map((item, idx) => (

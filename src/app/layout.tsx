@@ -8,6 +8,7 @@ import { CustomCursor } from "@/components/interactive/CustomCursor";
 import { ScrollProgressBar } from "@/components/interactive/ScrollProgressBar";
 import { NoiseOverlay } from "@/components/interactive/NoiseOverlay";
 import { SoundProvider } from "@/components/interactive/SoundEffects";
+import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
@@ -186,7 +187,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full ${manrope.variable} ${sora.variable}`}
+      className={cn("h-full", manrope.variable, sora.variable)}
     >
       <head>
         <meta

@@ -1,10 +1,10 @@
 "use client";
 
+import { useState, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, FormEvent } from "react";
-import { PhoneInput } from "react-international-phone";
-import "react-international-phone/style.css";
+import { ArrowUpRight, ArrowRight, MessageCircle } from "lucide-react";
+import { PhoneInput } from "@/components/ui/PhoneInput";
 import { TawkButton } from "@/components/ui/TawkButton";
 import { HeroWebGL } from "@/components/interactive/HeroWebGL";
 import { Magnetic } from "@/components/interactive/Magnetic";
@@ -15,7 +15,7 @@ import { LiveStatusClock } from "@/components/interactive/LiveStatusClock";
 import { useSound } from "@/components/interactive/SoundEffects";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { projectsData } from "@/data/projects";
-import { ArrowUpRight, ArrowRight, MessageCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface FAQItem {
   question: string;
@@ -755,7 +755,10 @@ export default function Home() {
                   as="article"
                   data-cursor="EXPLORE"
                   onMouseEnter={playHover}
-                  className={`group flex h-full flex-col rounded-3xl border border-border/80 bg-card p-7 sm:p-8 transition-[border-color,box-shadow] duration-300 hover:border-brand-glow/40 hover:shadow-2xl hover:shadow-black/5 ${service.colSpan}`}
+                  className={cn(
+                    "group flex h-full flex-col rounded-3xl border border-border/80 bg-card p-7 sm:p-8 transition-[border-color,box-shadow] duration-300 hover:border-brand-glow/40 hover:shadow-2xl hover:shadow-black/5",
+                    service.colSpan
+                  )}
                 >
                   <div className="flex items-start justify-between">
                     <span className="font-mono text-3xl font-bold text-muted-foreground/60 transition-colors group-hover:text-foreground">
@@ -1041,14 +1044,18 @@ export default function Home() {
                           >
                             <span>{faq.question}</span>
                             <div
-                              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ease-out ${
+                              className={cn(
+                                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ease-out",
                                 isOpen
                                   ? "border-foreground/30 bg-foreground/10"
                                   : "border-border/80 bg-surface"
-                              }`}
+                              )}
                             >
                               <svg
-                                className={`h-4 w-4 text-foreground motion-safe:transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                                className={cn(
+                                  "h-4 w-4 text-foreground motion-safe:transition-transform duration-300",
+                                  isOpen && "rotate-180"
+                                )}
                                 fill="none"
                                 stroke="currentColor"
                                 strokeWidth="2.5"
@@ -1065,11 +1072,12 @@ export default function Home() {
                           </button>
                         </h3>
                         <div
-                          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          className={cn(
+                            "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
                             isOpen
                               ? "grid-rows-[1fr] opacity-100"
                               : "grid-rows-[0fr] opacity-0"
-                          }`}
+                          )}
                         >
                           <div className="overflow-hidden">
                             <div className="pb-5 pt-1 text-sm sm:text-base leading-relaxed text-muted-foreground">
@@ -1286,7 +1294,6 @@ export default function Home() {
                           Phone / WhatsApp
                         </span>
                         <PhoneInput
-                          defaultCountry="in"
                           value={formData.phone}
                           onChange={(phone) => {
                             setFormData((prev) => ({ ...prev, phone }));
@@ -1304,14 +1311,7 @@ export default function Home() {
                               phone: validateField("phone", formData.phone),
                             }));
                           }}
-                          className="bc-phone-input-root w-full"
-                          inputClassName="!w-full !rounded-r-xl !border !border-l-0 !border-ink-foreground/15 !bg-ink-foreground/5 !py-3.5 !px-4 !text-sm !text-white placeholder:!text-ink-foreground/40 !backdrop-blur-md transition-colors hover:!bg-ink-foreground/10 focus:!border-brand-glow focus:!bg-ink-foreground/10 focus:!ring-2 focus:!ring-brand-glow/20 !outline-none !h-[48px]"
-                          countrySelectorStyleProps={{
-                            buttonClassName: "!h-[48px] !rounded-l-xl !border !border-r-0 !border-ink-foreground/15 !bg-ink-foreground/5 !px-3 hover:!bg-ink-foreground/10 transition-colors focus:!border-brand-glow !outline-none",
-                            dropdownStyleProps: {
-                              className: "bc-phone-dropdown !bg-ink !border !border-ink-foreground/20 !rounded-xl !shadow-2xl !text-white !p-1.5 !max-h-[280px] !z-50",
-                            },
-                          }}
+                          hasError={Boolean(touched.phone && formErrors.phone)}
                         />
                         {touched.phone && formErrors.phone && (
                           <span className="mt-1 block text-xs text-red-400">
@@ -1344,7 +1344,10 @@ export default function Home() {
                               "Select a service focus (Optional)"}
                           </span>
                           <svg
-                            className={`w-4 h-4 text-ink-foreground/50 transition-transform ${isProjectDropdownOpen ? "rotate-180" : ""}`}
+                            className={cn(
+                              "w-4 h-4 text-ink-foreground/50 transition-transform",
+                              isProjectDropdownOpen && "rotate-180"
+                            )}
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"

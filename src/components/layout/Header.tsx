@@ -1,12 +1,13 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { TawkButton } from "@/components/ui/TawkButton";
-import { useState, useEffect } from "react";
 import { Magnetic } from "@/components/interactive/Magnetic";
 import { RollingText } from "@/components/interactive/RollingText";
 import { SoundToggle, useSound } from "@/components/interactive/SoundEffects";
+import { cn } from "@/lib/utils";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -35,22 +36,26 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 z-50 transition-all duration-300 ${
+        className={cn(
+          "fixed inset-x-0 z-50 transition-all duration-300",
           headerScrolled
             ? "top-2 sm:top-3 pointer-events-none"
             : "top-0 bg-transparent border-none"
-        }`}
+        )}
       >
         <div
-          className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+          className={cn(
+            "mx-auto flex items-center justify-between transition-all duration-300",
             headerScrolled
-              ? `pointer-events-auto h-12 max-w-[calc(100%-1.5rem)] rounded-full border border-border/80 px-4 shadow-lg backdrop-blur-xl sm:max-w-[calc(100%-2rem)] md:max-w-6xl ${
+              ? cn(
+                  "pointer-events-auto h-12 max-w-[calc(100%-1.5rem)] rounded-full border border-border/80 px-4 shadow-lg backdrop-blur-xl sm:max-w-[calc(100%-2rem)] md:max-w-6xl",
                   mobileMenuOpen ? "bg-background/95" : "bg-background/85"
-                }`
-              : `h-14 max-w-full px-4 sm:h-16 sm:px-6 md:max-w-[88rem] md:px-8 border-none bg-transparent backdrop-blur-none shadow-none ${
+                )
+              : cn(
+                  "h-14 max-w-full px-4 sm:h-16 sm:px-6 md:max-w-[88rem] md:px-8 border-none bg-transparent backdrop-blur-none shadow-none",
                   mobileMenuOpen ? "bg-background/95 backdrop-blur-xl" : ""
-                }`
-          }`}
+                )
+          )}
         >
           {/* Logo with magnetic pull */}
           <Magnetic strength={0.25}>
@@ -210,18 +215,20 @@ export function Header() {
 
         {/* Mobile Menu Backdrop + Overlay */}
         <div
-          className={`fixed inset-0 z-[-1] bg-black/15 backdrop-blur-sm md:hidden transition-opacity duration-300 ${
+          className={cn(
+            "fixed inset-0 z-[-1] bg-black/15 backdrop-blur-sm md:hidden transition-opacity duration-300",
             mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-          }`}
+          )}
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
         <div
-          className={`mx-auto mt-2 max-w-[calc(100%-1.5rem)] rounded-2xl border border-border bg-background/98 p-4 backdrop-blur-2xl md:hidden shadow-2xl transition-[opacity,transform] duration-300 origin-top ${
+          className={cn(
+            "mx-auto mt-2 max-w-[calc(100%-1.5rem)] rounded-2xl border border-border bg-background/98 p-4 backdrop-blur-2xl md:hidden shadow-2xl transition-[opacity,transform] duration-300 origin-top",
             mobileMenuOpen
               ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
               : "opacity-0 -translate-y-2 scale-[0.97] pointer-events-none"
-          }`}
+          )}
         >
           <div className="grid grid-cols-2 gap-2.5">
             <Link

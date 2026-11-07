@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useSound } from "@/components/interactive/SoundEffects";
+import { cn } from "@/lib/utils";
 
 interface InteractiveProjectShowcaseProps {
   imageSrc: string;
@@ -149,11 +150,12 @@ export function InteractiveProjectShowcase({
                   setIsAutoScrolling((prev) => !prev);
                 }}
                 onMouseEnter={playHover}
-                className={`flex h-7 items-center gap-1.5 rounded-md border border-border/70 px-2.5 text-xs font-medium transition-colors ${
+                className={cn(
+                  "flex h-7 items-center gap-1.5 rounded-md border border-border/70 px-2.5 text-xs font-medium transition-colors",
                   isAutoScrolling
                     ? "bg-brand/10 text-brand-glow border-brand/30"
                     : "bg-background/60 text-muted-foreground hover:text-foreground"
-                }`}
+                )}
                 title={isAutoScrolling ? "Pause auto-scroll" : "Resume auto-scroll"}
               >
                 {isAutoScrolling ? (
@@ -196,7 +198,7 @@ export function InteractiveProjectShowcase({
         >
           {/* Scrolling Image Layer */}
           <div
-            className={`absolute inset-x-0 top-0 w-full ${canScroll ? "animate-scroll-up-down" : ""}`}
+            className={cn("absolute inset-x-0 top-0 w-full", canScroll && "animate-scroll-up-down")}
             style={{
               animationPlayState: isHovered || !isAutoScrolling ? "paused" : "running",
             }}

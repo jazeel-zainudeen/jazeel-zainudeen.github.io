@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { cn } from "@/lib/utils";
 
 interface TawkButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
@@ -46,7 +47,7 @@ export function TawkButton({ children, className, onClick, ...props }: TawkButto
   };
 
   return (
-    <button onClick={handleClick} className={`cursor-pointer ${className || ""}`} {...props}>
+    <button onClick={handleClick} className={cn("cursor-pointer", className)} {...props}>
       {children}
     </button>
   );
