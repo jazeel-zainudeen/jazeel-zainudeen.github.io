@@ -44,7 +44,8 @@ This version has breaking changes - APIs, conventions, and file structure may al
 
 ## 4. Operational Safety
 
-- Run all code and verify builds (`npm run build` & `npx eslint src/`) before finishing.
+- **Always fix lint and warnings**: Never suppress, ignore, or hide lint errors or warnings. Run `npx eslint . --max-warnings 0` and resolve all issues directly before proceeding.
+- Run all code and verify production builds (`npm run build`) before finishing.
 - Never commit changes directly unless explicitly commanded by the user.
 - Do not run test files unless requested.
 
