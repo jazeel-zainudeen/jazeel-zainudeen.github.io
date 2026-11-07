@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, FormEvent } from "react";
-import PhoneInput from "react-phone-input-2";
-import "react-phone-input-2/lib/style.css";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 import { TawkButton } from "@/components/ui/TawkButton";
 import { HeroWebGL } from "@/components/interactive/HeroWebGL";
 import { Magnetic } from "@/components/interactive/Magnetic";
@@ -1286,16 +1286,14 @@ export default function Home() {
                           Phone / WhatsApp
                         </span>
                         <PhoneInput
-                          country={"in"}
-                          enableSearch={true}
+                          defaultCountry="in"
                           value={formData.phone}
-                          onChange={(val) => {
-                            const value = val ? `+${val}` : "";
-                            setFormData((prev) => ({ ...prev, phone: value }));
+                          onChange={(phone) => {
+                            setFormData((prev) => ({ ...prev, phone }));
                             if (touched.phone) {
                               setFormErrors((prev) => ({
                                 ...prev,
-                                phone: validateField("phone", value),
+                                phone: validateField("phone", phone),
                               }));
                             }
                           }}
@@ -1306,9 +1304,14 @@ export default function Home() {
                               phone: validateField("phone", formData.phone),
                             }));
                           }}
-                          containerClass="!w-full"
-                          inputClass="!w-full !rounded-xl !border !border-ink-foreground/15 !bg-ink-foreground/5 !py-[14px] !pl-14 !pr-4 !text-sm !text-white placeholder:!text-ink-foreground/40 !backdrop-blur-md transition-colors hover:!bg-ink-foreground/10 focus:!border-brand-glow focus:!bg-ink-foreground/10 focus:!ring-2 focus:!ring-brand-glow/20"
-                          buttonClass="!bg-transparent !border-0 !pl-3"
+                          className="bc-phone-input-root w-full"
+                          inputClassName="!w-full !rounded-r-xl !border !border-l-0 !border-ink-foreground/15 !bg-ink-foreground/5 !py-3.5 !px-4 !text-sm !text-white placeholder:!text-ink-foreground/40 !backdrop-blur-md transition-colors hover:!bg-ink-foreground/10 focus:!border-brand-glow focus:!bg-ink-foreground/10 focus:!ring-2 focus:!ring-brand-glow/20 !outline-none !h-[48px]"
+                          countrySelectorStyleProps={{
+                            buttonClassName: "!h-[48px] !rounded-l-xl !border !border-r-0 !border-ink-foreground/15 !bg-ink-foreground/5 !px-3 hover:!bg-ink-foreground/10 transition-colors focus:!border-brand-glow !outline-none",
+                            dropdownStyleProps: {
+                              className: "bc-phone-dropdown !bg-ink !border !border-ink-foreground/20 !rounded-xl !shadow-2xl !text-white !p-1.5 !max-h-[280px] !z-50",
+                            },
+                          }}
                         />
                         {touched.phone && formErrors.phone && (
                           <span className="mt-1 block text-xs text-red-400">

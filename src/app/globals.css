@@ -156,101 +156,115 @@
   }
 }
 
-/* react-phone-input-2 Overrides for Dark/Ink Theme */
-.react-tel-input {
-  font-family: inherit !important;
-}
-
-.react-tel-input .form-control {
-  height: 50px !important;
+/* react-international-phone Overrides (Bobcares-style Dark/Ink Theme) */
+.react-international-phone-input-container {
+  display: flex !important;
   width: 100% !important;
-}
-
-.react-tel-input .flag-dropdown {
-  background: transparent !important;
+  position: relative !important;
   border: none !important;
-  border-right: 1px solid var(--ink-border-subtle) !important;
-}
-
-.react-tel-input .flag-dropdown.open {
   background: transparent !important;
 }
 
-.react-tel-input .selected-flag {
-  background: transparent !important;
-  padding: 0 0 0 16px !important;
-  width: 50px !important;
+.react-international-phone-country-selector {
+  position: relative !important;
 }
 
-.react-tel-input .selected-flag:hover,
-.react-tel-input .selected-flag:focus {
-  background: transparent !important;
-}
-
-.react-tel-input .country-list {
-  background-color: var(--ink-surface) !important;
-  color: var(--ink-foreground) !important;
-  border: 1px solid var(--ink-border-subtle) !important;
-  border-radius: 0.75rem !important;
-  box-shadow: 0 10px 40px -5px var(--ink-shadow-deep) !important;
-  margin-top: 8px !important;
-  max-height: 350px !important;
-  width: 320px !important;
-}
-
-.react-tel-input .country-list .country {
-  padding: 12px 16px !important;
-  display: flex !important;
-  align-items: center !important;
-}
-
-.react-tel-input .country-list .country .dial-code {
-  color: var(--ink-text-subtle) !important;
-}
-
-.react-tel-input .country-list .country:hover {
-  background-color: var(--ink-surface-hover) !important;
-}
-
-.react-tel-input .country-list .country.highlight {
-  background-color: var(--ink-surface-active) !important;
-}
-
-.react-tel-input .search {
-  background-color: var(--ink-surface) !important;
-  padding: 12px 16px !important;
-  border-bottom: 1px solid var(--ink-border-subtle) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-
-.react-tel-input .search-box {
+.react-international-phone-country-selector-button {
   background-color: var(--ink-surface-subtle) !important;
   border: 1px solid var(--ink-border-subtle) !important;
-  color: var(--ink-foreground) !important;
-  border-radius: 0.5rem !important;
-  padding: 8px 16px !important;
-  width: 100% !important;
-  margin: 0 !important;
-  font-size: 0.875rem !important;
-  outline: none !important;
-}
-
-.react-tel-input .search-box:focus {
-  border-color: var(--ink-border-medium) !important;
-  box-shadow: 0 0 0 4px var(--ink-surface-subtle) !important;
-}
-
-.react-tel-input .search-box::placeholder {
-  color: var(--ink-text-placeholder) !important;
-}
-
-.react-tel-input .search-emoji {
-  line-height: 1 !important;
+  border-right: none !important;
+  border-top-left-radius: 0.75rem !important;
+  border-bottom-left-radius: 0.75rem !important;
+  height: 48px !important;
+  padding: 0 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.react-international-phone-country-selector-button:hover {
+  background-color: var(--ink-surface-hover) !important;
+}
+
+.react-international-phone-country-selector-button__dropdown-arrow {
+  border-top: 4px solid var(--ink-text-subtle) !important;
+  border-right: 4px solid transparent !important;
+  border-left: 4px solid transparent !important;
+  margin-left: 6px !important;
+  transition: transform 0.2s ease !important;
+}
+
+.react-international-phone-country-selector-button__dropdown-arrow--active {
+  transform: rotate(180deg) !important;
+}
+
+.react-international-phone-input {
+  width: 100% !important;
+  height: 48px !important;
+  background-color: var(--ink-surface-subtle) !important;
+  border: 1px solid var(--ink-border-subtle) !important;
+  border-top-right-radius: 0.75rem !important;
+  border-bottom-right-radius: 0.75rem !important;
+  padding: 0 16px !important;
+  font-size: 0.875rem !important;
+  color: var(--ink-foreground) !important;
+  outline: none !important;
+  backdrop-filter: blur(12px) !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.react-international-phone-input:focus {
+  border-color: var(--brand-glow) !important;
+  background-color: var(--ink-surface-hover) !important;
+  box-shadow: 0 0 0 2px rgba(55, 65, 81, 0.2) !important;
+}
+
+.react-international-phone-input::placeholder {
+  color: var(--ink-text-placeholder) !important;
+}
+
+.react-international-phone-country-selector-dropdown {
+  position: absolute !important;
+  top: 54px !important;
+  left: 0 !important;
+  z-index: 100 !important;
+  background-color: var(--ink-surface) !important;
+  border: 1px solid var(--ink-border-subtle) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 20px 40px -10px var(--ink-shadow-deep) !important;
+  width: 310px !important;
+  max-height: 280px !important;
+  overflow-y: auto !important;
+  padding: 6px !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+  font-size: 0.875rem !important;
+  color: var(--ink-foreground) !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item:hover,
+.react-international-phone-country-selector-dropdown__list-item--selected,
+.react-international-phone-country-selector-dropdown__list-item--focused {
+  background-color: var(--ink-surface-hover) !important;
+}
+
+.react-international-phone-country-selector-dropdown__list-item-dial-code {
+  color: var(--ink-text-subtle) !important;
+  margin-left: auto !important;
+  font-family: monospace !important;
+  font-size: 0.8125rem !important;
 }
 
 @keyframes scroll-up-down {
