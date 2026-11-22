@@ -8,6 +8,7 @@ import { CustomCursor } from "@/components/interactive/CustomCursor";
 import { ScrollProgressBar } from "@/components/interactive/ScrollProgressBar";
 import { NoiseOverlay } from "@/components/interactive/NoiseOverlay";
 import { SoundProvider } from "@/components/interactive/SoundEffects";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -213,7 +214,9 @@ export default function RootLayout({
             <NoiseOverlay />
             <CustomCursor />
             <Header />
-            <main className="flex-grow">{children}</main>
+            <main className="flex-grow">
+              <PageTransition>{children}</PageTransition>
+            </main>
             <Footer />
           </SmoothScroll>
         </SoundProvider>

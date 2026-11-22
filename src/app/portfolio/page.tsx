@@ -3,6 +3,7 @@ import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { TawkButton } from "@/components/ui/TawkButton";
 import { TiltCard } from "@/components/interactive/TiltCard";
 import { Magnetic } from "@/components/interactive/Magnetic";
+import { HeroWebGL } from "@/components/interactive/HeroWebGL";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Metadata } from "next";
@@ -25,8 +26,13 @@ export const metadata: Metadata = {
 
 export default function PortfolioListingPage() {
   return (
-    <div className="min-h-screen bg-background pt-28 pb-24 sm:pt-36">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen bg-background pt-28 pb-24 sm:pt-36 overflow-hidden">
+      {/* Interactive WebGL particle constellation background */}
+      <div className="pointer-events-none absolute inset-0 z-0 h-[650px] w-full overflow-hidden opacity-60">
+        <HeroWebGL />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Back Navigation with Generous Separation */}
         <div className="mb-10 sm:mb-12">
           <Magnetic strength={0.25}>
