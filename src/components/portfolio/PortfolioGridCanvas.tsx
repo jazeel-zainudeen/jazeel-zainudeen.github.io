@@ -94,7 +94,7 @@ export function PortfolioGridCanvas() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Subtle Architectural Grid Lines
+      // 1. Subtle Architectural Grid Lines (Squares)
       ctx.lineWidth = 1;
       ctx.strokeStyle = "rgba(17, 24, 39, 0.035)";
 

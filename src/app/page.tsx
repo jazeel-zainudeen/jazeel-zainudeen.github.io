@@ -12,6 +12,7 @@ import { TiltCard } from "@/components/interactive/TiltCard";
 import { CounterNumber } from "@/components/interactive/CounterNumber";
 import { KineticMarquee } from "@/components/interactive/KineticMarquee";
 import { LiveStatusClock } from "@/components/interactive/LiveStatusClock";
+import { LiveTerminalBadge } from "@/components/interactive/LiveTerminalBadge";
 import { useSound } from "@/components/interactive/SoundEffects";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { projectsData } from "@/data/projects";
@@ -457,11 +458,12 @@ export default function Home() {
           <HeroWebGL />
 
           <div className="relative z-10 mx-auto max-w-[88rem] px-4 sm:px-6 lg:px-8 w-full">
-            {/* Top Status Strip with Live IST Clock */}
+            {/* Top Status Strip with Live IST Clock & Terminal Line */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-5">
               <div className="flex items-center gap-3">
                 <LiveStatusClock />
-                <span className="hidden sm:inline font-mono text-[0.68rem] text-muted-foreground">
+                <LiveTerminalBadge />
+                <span className="hidden xl:inline font-mono text-[0.68rem] text-muted-foreground">
                   Available for contracts
                 </span>
               </div>
