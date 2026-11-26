@@ -210,7 +210,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-brand/20 selection:text-brand">
         <SoundProvider>
-          <Preloader />
+          <Preloader excludedRoutes={["/thank-you"]} />
           <SmoothScroll>
             <ScrollProgressBar />
             <NoiseOverlay />

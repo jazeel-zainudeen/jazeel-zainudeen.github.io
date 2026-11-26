@@ -1,15 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 
-export function Preloader() {
+interface PreloaderProps {
+  /** Route prefixes where the preloader overlay should be skipped. */
+  excludedRoutes?: string[];
+}
+
+export function Preloader({ excludedRoutes = [] }: PreloaderProps) {
+  const pathname = usePathname();
+  const isExcluded = excludedRoutes.some((route) =>
+    route === "/"
+      ? pathname === "/"
+      : pathname === route || pathname?.startsWith(`${route}/`)
+  );
   const [done, setDone] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isExcluded) return;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const id = requestAnimationFrame(() => setDone(true));
       return () => cancelAnimationFrame(id);
@@ -61,9 +75,9 @@ export function Preloader() {
     return () => {
       tl.kill();
     };
-  }, []);
+  }, [isExcluded]);
 
-  if (done) return null;
+  if (isExcluded || done) return null;
 
   return (
     <div
