@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ArrowRight, MessageCircle, ArrowDown } from "lucide-react";
@@ -306,6 +307,7 @@ export default function Home() {
   }, []);
 
   // Contact Form State
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -470,6 +472,7 @@ export default function Home() {
           message: false,
           projectType: false,
         });
+        router.push("/thank-you");
       } else {
         console.error("Form submission failed");
       }
