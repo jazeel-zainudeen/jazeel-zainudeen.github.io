@@ -113,19 +113,6 @@ export function Header() {
               <RollingText text="Process" />
             </Link>
             <Link
-              href="/portfolio"
-              onMouseEnter={playHover}
-              className={cn(
-                "relative font-display text-xs font-medium transition-colors hover:text-foreground",
-                isPortfolioRoute ? "text-foreground font-semibold" : "text-muted-foreground"
-              )}
-            >
-              <RollingText text="Work" />
-              {isPortfolioRoute && (
-                <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-brand" />
-              )}
-            </Link>
-            <Link
               href="/#faq"
               onMouseEnter={playHover}
               className="font-display text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -134,9 +121,26 @@ export function Header() {
             </Link>
           </nav>
 
-          {/* Right Actions: Sound Toggle + CTA */}
+          {/* Right Actions: Sound Toggle + Portfolio + CTA */}
           <div className="hidden md:flex items-center gap-3">
             <SoundToggle />
+
+            <Magnetic strength={0.25}>
+              <Link
+                href="/portfolio"
+                onMouseEnter={playHover}
+                onClick={playPop}
+                data-cursor="PORTFOLIO"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 font-display text-xs font-medium transition-colors active:scale-95",
+                  isPortfolioRoute
+                    ? "border-brand bg-brand/10 text-foreground"
+                    : "border-border bg-surface/60 text-foreground hover:border-foreground/40 hover:bg-surface"
+                )}
+              >
+                <RollingText text="Portfolio" />
+              </Link>
+            </Magnetic>
 
             <Magnetic strength={0.3}>
               <TawkButton
@@ -349,7 +353,7 @@ export function Header() {
                 <span className="font-mono text-[0.62rem] text-muted-foreground">04</span>
               </div>
               <div className="mt-4">
-                <span className="block font-display text-xs font-bold text-foreground">Work</span>
+                <span className="block font-display text-xs font-bold text-foreground">Portfolio</span>
                 <span className="text-[0.65rem] text-muted-foreground">Selected Projects</span>
               </div>
             </Link>
