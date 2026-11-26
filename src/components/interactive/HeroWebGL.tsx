@@ -56,10 +56,33 @@ export function HeroWebGL() {
       color: 0x374151,
       wireframe: true,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.2,
     });
     const innerMesh = new THREE.Mesh(innerGeometry, innerWireframe);
     sceneGroup.add(innerMesh);
+
+    // 2b. Architectural Orbital Rings
+    const ringGeometry = new THREE.TorusGeometry(5.6, 0.015, 16, 120);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x111827,
+      transparent: true,
+      opacity: 0.14,
+    });
+    const orbitalRing = new THREE.Mesh(ringGeometry, ringMat);
+    orbitalRing.rotation.x = Math.PI * 0.35;
+    orbitalRing.rotation.y = Math.PI * 0.15;
+    sceneGroup.add(orbitalRing);
+
+    const ring2Geometry = new THREE.TorusGeometry(6.4, 0.01, 16, 120);
+    const ring2Mat = new THREE.MeshBasicMaterial({
+      color: 0x374151,
+      transparent: true,
+      opacity: 0.09,
+    });
+    const orbitalRing2 = new THREE.Mesh(ring2Geometry, ring2Mat);
+    orbitalRing2.rotation.x = -Math.PI * 0.28;
+    orbitalRing2.rotation.y = -Math.PI * 0.22;
+    sceneGroup.add(orbitalRing2);
 
     // 3. Ambient Particle Constellation (Floating Points - optimized count)
     const particleCount = 380;
@@ -163,6 +186,11 @@ export function HeroWebGL() {
 
       innerMesh.rotation.x = -elapsedTime * 0.12 - currentMouseY * 0.3;
       innerMesh.rotation.y = -elapsedTime * 0.16 + currentMouseX * 0.3;
+      const breath = 1 + Math.sin(elapsedTime * 1.4) * 0.035;
+      innerMesh.scale.setScalar(breath);
+
+      orbitalRing.rotation.z = elapsedTime * 0.15;
+      orbitalRing2.rotation.z = -elapsedTime * 0.11;
 
       particles.rotation.y = elapsedTime * 0.04;
       particles.rotation.x = Math.sin(elapsedTime * 0.05) * 0.1;
@@ -210,9 +238,13 @@ export function HeroWebGL() {
 
       icoGeometry.dispose();
       innerGeometry.dispose();
+      ringGeometry.dispose();
+      ring2Geometry.dispose();
       particlesGeometry.dispose();
       wireframeMat.dispose();
       innerWireframe.dispose();
+      ringMat.dispose();
+      ring2Mat.dispose();
       particlesMaterial.dispose();
       particleTexture.dispose();
       renderer.dispose();

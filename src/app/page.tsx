@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, MessageCircle } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, ArrowRight, MessageCircle, ArrowDown } from "lucide-react";
 import { PhoneInput } from "@/components/ui/PhoneInput";
 import { TawkButton } from "@/components/ui/TawkButton";
 import { HeroWebGL } from "@/components/interactive/HeroWebGL";
@@ -13,6 +15,7 @@ import { CounterNumber } from "@/components/interactive/CounterNumber";
 import { KineticMarquee } from "@/components/interactive/KineticMarquee";
 import { LiveStatusClock } from "@/components/interactive/LiveStatusClock";
 import { LiveTerminalBadge } from "@/components/interactive/LiveTerminalBadge";
+import { SplitReveal } from "@/components/interactive/SplitReveal";
 import { useSound } from "@/components/interactive/SoundEffects";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { projectsData } from "@/data/projects";
@@ -263,8 +266,44 @@ const marqueeItems = [
 ];
 
 export default function Home() {
+  const pageRef = useRef<HTMLDivElement>(null);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [activeProcess, setActiveProcess] = useState<number>(0);
   const { playPop, playHover } = useSound();
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const groups = gsap.utils.toArray<HTMLElement>("[data-stagger-group]");
+      groups.forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: group,
+              start: "top 86%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
 
   // Contact Form State
   const [formData, setFormData] = useState({
@@ -445,15 +484,20 @@ export default function Home() {
   const featuredProjects = projectsData.slice(0, 3);
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground selection:bg-brand/15">
+    <div ref={pageRef} className="relative min-h-screen bg-background text-foreground selection:bg-brand/15">
       <main>
         {/* ============================================================ */}
         {/* Hero Section with Interactive Three.js WebGL Core */}
         {/* ============================================================ */}
         <section
           id="top"
-          className="relative min-h-[92dvh] flex flex-col justify-between overflow-x-clip pt-20 sm:pt-32 md:pt-36 pb-12"
+          className="relative min-h-[96dvh] flex flex-col justify-between overflow-x-clip pt-20 sm:pt-32 md:pt-36 pb-10 bg-grid-editorial"
         >
+          {/* Soft radial fade over editorial grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,var(--background)_85%)]"
+          />
           {/* Three.js Interactive Particle Polyhedron Canvas */}
           <HeroWebGL />
 
@@ -476,28 +520,33 @@ export default function Home() {
             </div>
 
             {/* Main Hero Typography & Callout */}
-            <div className="grid grid-cols-12 gap-y-10 pt-10 sm:pt-16 md:pt-20 lg:gap-x-12 items-end">
+            <div className="grid grid-cols-12 gap-y-10 pt-10 sm:pt-14 md:pt-18 lg:gap-x-12 items-end">
               <div className="col-span-12 lg:col-span-8">
-                <div className="inline-flex items-center gap-2 mb-4">
+                <div className="inline-flex items-center gap-2.5 mb-5">
                   <span className="h-1.5 w-8 rounded-full bg-brand" />
-                  <span className="font-display text-xs font-medium text-muted-foreground">
+                  <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     Full stack engineer &amp; cloud architect
                   </span>
                 </div>
 
-                <h1 className="font-display text-[2.15rem] font-semibold leading-[1.15] tracking-[-0.035em] sm:text-4xl lg:text-[3.1rem] xl:text-[3.5rem]">
-                  Hi, I&apos;m Jazeel Zainudeen.
-                  <br />
-                  <span className="text-foreground">
-                    Architecting scalable{" "}
-                    <span className="relative inline-block text-brand-glow">
-                      web applications
-                      <span className="absolute bottom-1 left-0 right-0 h-1 bg-brand-glow/20 rounded-full" />
+                <h1 className="font-display text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem]">
+                  <SplitReveal triggerOnScroll={false} delay={0.05} y={36}>
+                    <span>Hi, I&apos;m Jazeel Zainudeen.</span>
+                  </SplitReveal>
+                  <SplitReveal triggerOnScroll={false} delay={0.14} y={36}>
+                    <span className="text-foreground">
+                      Architecting scalable{" "}
+                      <span className="relative inline-block text-brand-glow">
+                        web applications
+                        <span className="absolute bottom-1 left-0 right-0 h-1 bg-brand-glow/20 rounded-full" />
+                      </span>
                     </span>
-                  </span>{" "}
-                  <span className="text-muted-foreground font-normal">
-                    &amp; enterprise platforms.
-                  </span>
+                  </SplitReveal>
+                  <SplitReveal triggerOnScroll={false} delay={0.23} y={36}>
+                    <span className="text-muted-foreground font-normal">
+                      &amp; enterprise platforms.
+                    </span>
+                  </SplitReveal>
                 </h1>
               </div>
 
@@ -544,8 +593,8 @@ export default function Home() {
             </div>
 
             {/* Interactive Stats Row with Animated Number Counters */}
-            <div className="mt-14 sm:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <TiltCard maxTilt={5}>
+            <div data-stagger-group className="mt-14 sm:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <TiltCard maxTilt={5} data-stagger-item>
                 <div className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6 backdrop-blur-md transition-colors hover:border-brand-glow/40 hover:bg-surface/80">
                   <span className="font-mono text-xs font-bold text-brand-glow mb-2 block">
                     01 // TENURE
@@ -559,7 +608,7 @@ export default function Home() {
                 </div>
               </TiltCard>
 
-              <TiltCard maxTilt={5}>
+              <TiltCard maxTilt={5} data-stagger-item>
                 <div className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6 backdrop-blur-md transition-colors hover:border-brand-glow/40 hover:bg-surface/80">
                   <span className="font-mono text-xs font-bold text-brand-glow mb-2 block">
                     02 // SHIPPED
@@ -573,7 +622,7 @@ export default function Home() {
                 </div>
               </TiltCard>
 
-              <TiltCard maxTilt={5}>
+              <TiltCard maxTilt={5} data-stagger-item>
                 <div className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6 backdrop-blur-md transition-colors hover:border-brand-glow/40 hover:bg-surface/80">
                   <span className="font-mono text-xs font-bold text-brand-glow mb-2 block">
                     03 // FOCUS
@@ -587,7 +636,7 @@ export default function Home() {
                 </div>
               </TiltCard>
 
-              <TiltCard maxTilt={5}>
+              <TiltCard maxTilt={5} data-stagger-item>
                 <div className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6 backdrop-blur-md transition-colors hover:border-brand-glow/40 hover:bg-surface/80">
                   <span className="font-mono text-xs font-bold text-brand-glow mb-2 block">
                     04 // DOMAINS
@@ -600,6 +649,19 @@ export default function Home() {
                   </p>
                 </div>
               </TiltCard>
+            </div>
+
+            {/* Subtle Scroll Cue */}
+            <div className="mt-10 hidden sm:flex items-center justify-between font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground/70">
+              <span>Index 00 — 08</span>
+              <a
+                href="#about"
+                onMouseEnter={playHover}
+                className="group inline-flex items-center gap-2 transition-colors hover:text-foreground"
+              >
+                <span>Scroll to explore</span>
+                <ArrowDown className="h-3.5 w-3.5 motion-safe:animate-bounce" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
@@ -668,7 +730,12 @@ export default function Home() {
 
               <div className="col-span-12 lg:col-span-7">
                 <h2 className="font-display text-3xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl tracking-tight">
-                  Turning complex workflow chaos into dependable code
+                  <SplitReveal>
+                    <span>Turning complex workflow</span>
+                  </SplitReveal>
+                  <SplitReveal delay={0.08}>
+                    <span>chaos into dependable code</span>
+                  </SplitReveal>
                 </h2>
                 <p className="mt-8 text-base sm:text-lg leading-relaxed text-muted-foreground">
                   I&apos;m{" "}
@@ -738,9 +805,12 @@ export default function Home() {
 
             <div className="grid grid-cols-12 gap-y-6 pt-10 lg:gap-x-12 items-end">
               <h2 className="col-span-12 font-display text-3xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl tracking-tight lg:col-span-7">
-                Software engineered for
-                <br />
-                specific business needs
+                <SplitReveal>
+                  <span>Software engineered for</span>
+                </SplitReveal>
+                <SplitReveal delay={0.08}>
+                  <span>specific business needs</span>
+                </SplitReveal>
               </h2>
               <p className="col-span-12 max-w-xl text-base text-muted-foreground lg:col-span-5">
                 Most of my work powers internal enterprise engines rather than
@@ -749,12 +819,13 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div data-stagger-group className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {servicesData.map((service, i) => (
                 <TiltCard
                   key={i}
                   maxTilt={6}
                   as="article"
+                  data-stagger-item
                   data-cursor="EXPLORE"
                   onMouseEnter={playHover}
                   className={cn(
@@ -812,8 +883,8 @@ export default function Home() {
         {/* ============================================================ */}
         {/* Why Work With Me (Dark High-Contrast Ink Section) */}
         {/* ============================================================ */}
-        <section className="relative bg-ink py-20 text-ink-foreground sm:py-32 overflow-hidden">
-          <div className="absolute inset-0 bg-neutral-900/40 pointer-events-none" />
+        <section className="relative bg-ink py-20 text-ink-foreground sm:py-32 overflow-hidden bg-grid-ink">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_65%)] pointer-events-none" />
 
           <div className="relative mx-auto max-w-[88rem] px-4 sm:px-8">
             <div className="flex items-baseline justify-between border-b border-ink-foreground/20 pb-4">
@@ -826,15 +897,19 @@ export default function Home() {
             </div>
 
             <h2 className="max-w-3xl pt-10 font-display text-3xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl tracking-tight">
-              A few guarantees
-              <br />
-              worth knowing
+              <SplitReveal>
+                <span>A few guarantees</span>
+              </SplitReveal>
+              <SplitReveal delay={0.08}>
+                <span>worth knowing</span>
+              </SplitReveal>
             </h2>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div data-stagger-group className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {whyWorkWithMeData.map((item, idx) => (
                 <div
                   key={idx}
+                  data-stagger-item
                   onMouseEnter={playHover}
                   className="rounded-2xl border border-ink-foreground/15 bg-ink-foreground/5 p-7 backdrop-blur-md transition-colors hover:bg-ink-foreground/10 hover:border-ink-foreground/30"
                 >
@@ -868,29 +943,53 @@ export default function Home() {
             </div>
 
             <h2 className="max-w-3xl pt-10 font-display text-3xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl tracking-tight">
-              Predictable execution,
-              <br />
-              zero surprises
+              <SplitReveal>
+                <span>Predictable execution,</span>
+              </SplitReveal>
+              <SplitReveal delay={0.08}>
+                <span>zero surprises</span>
+              </SplitReveal>
             </h2>
 
-            <div className="mt-12 divide-y divide-border/80">
-              {processData.map((p, pIdx) => (
-                <div
-                  key={pIdx}
-                  onMouseEnter={playHover}
-                  className="group grid grid-cols-12 items-baseline gap-y-3 py-7 transition-colors hover:bg-surface/50 px-4 rounded-xl"
-                >
-                  <span className="font-mono col-span-12 text-3xl font-bold text-muted-foreground/60 transition-colors group-hover:text-foreground sm:col-span-2 sm:text-4xl">
-                    {p.step}
-                  </span>
-                  <h3 className="col-span-12 font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground sm:col-span-4">
-                    {p.title}
-                  </h3>
-                  <p className="col-span-12 text-sm sm:text-base leading-relaxed text-muted-foreground sm:col-span-6">
-                    {p.description}
-                  </p>
-                </div>
-              ))}
+            <div data-stagger-group className="mt-12 divide-y divide-border/80">
+              {processData.map((p, pIdx) => {
+                const isActive = activeProcess === pIdx;
+                return (
+                  <div
+                    key={pIdx}
+                    data-stagger-item
+                    onMouseEnter={() => {
+                      playHover();
+                      setActiveProcess(pIdx);
+                    }}
+                    className={cn(
+                      "group grid grid-cols-12 items-baseline gap-y-3 py-7 transition-colors px-4 rounded-xl cursor-default",
+                      isActive ? "bg-surface/80" : "hover:bg-surface/50"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "font-mono col-span-12 text-3xl font-bold transition-colors sm:col-span-2 sm:text-4xl",
+                        isActive ? "text-foreground" : "text-muted-foreground/50 group-hover:text-foreground"
+                      )}
+                    >
+                      {p.step}
+                    </span>
+                    <h3 className="col-span-12 font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground sm:col-span-4 flex items-center gap-3">
+                      <span
+                        className={cn(
+                          "h-1.5 w-1.5 rounded-full transition-transform duration-300",
+                          isActive ? "bg-brand scale-125" : "bg-border scale-100"
+                        )}
+                      />
+                      <span>{p.title}</span>
+                    </h3>
+                    <p className="col-span-12 text-sm sm:text-base leading-relaxed text-muted-foreground sm:col-span-6">
+                      {p.description}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -912,9 +1011,12 @@ export default function Home() {
             <div className="grid grid-cols-12 gap-y-6 pt-10 lg:gap-x-12 items-end">
               <div className="col-span-12 lg:col-span-7">
                 <h2 className="font-display text-3xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl tracking-tight">
-                  Systems engineered for
-                  <br />
-                  real operational scale
+                  <SplitReveal>
+                    <span>Systems engineered for</span>
+                  </SplitReveal>
+                  <SplitReveal delay={0.08}>
+                    <span>real operational scale</span>
+                  </SplitReveal>
                 </h2>
               </div>
               <div className="col-span-12 lg:col-span-5 flex lg:justify-end">
@@ -931,9 +1033,11 @@ export default function Home() {
             </div>
 
             {/* Grid of 3 Featured Interactive Project Cards */}
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-stagger-group className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {featuredProjects.map((project, idx) => (
-                <ProjectCard key={project.slug} project={project} index={idx} />
+                <div key={project.slug} data-stagger-item className="h-full">
+                  <ProjectCard project={project} index={idx} />
+                </div>
               ))}
             </div>
 
@@ -1330,6 +1434,8 @@ export default function Home() {
                       <div className="relative">
                         <button
                           type="button"
+                          aria-expanded={isProjectDropdownOpen}
+                          aria-haspopup="listbox"
                           onClick={() =>
                             setIsProjectDropdownOpen(!isProjectDropdownOpen)
                           }
@@ -1365,7 +1471,13 @@ export default function Home() {
                         </button>
 
                         {isProjectDropdownOpen && (
-                          <div className="absolute z-20 w-full mt-2 rounded-xl border border-ink-foreground/20 bg-ink p-2 shadow-2xl max-h-[260px] overflow-y-auto">
+                          <div
+                            role="listbox"
+                            data-lenis-prevent="true"
+                            data-lenis-prevent-wheel="true"
+                            onWheel={(e) => e.stopPropagation()}
+                            className="absolute z-20 w-full mt-2 rounded-xl border border-ink-foreground/20 bg-ink p-2 shadow-2xl max-h-[260px] overflow-y-auto"
+                          >
                             {[
                               "Custom ERP Development",
                               "CRM Development",

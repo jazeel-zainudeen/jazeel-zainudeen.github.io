@@ -1,8 +1,8 @@
 import { projectsData } from "@/data/projects";
-import { ProjectCard } from "@/components/portfolio/ProjectCard";
+import { PortfolioFilterGrid } from "@/components/portfolio/PortfolioFilterGrid";
 import { TawkButton } from "@/components/ui/TawkButton";
-import { TiltCard } from "@/components/interactive/TiltCard";
 import { Magnetic } from "@/components/interactive/Magnetic";
+import { SplitReveal } from "@/components/interactive/SplitReveal";
 import { PortfolioGridCanvas } from "@/components/portfolio/PortfolioGridCanvas";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -57,7 +57,9 @@ export default function PortfolioListingPage() {
               </span>
             </div>
             <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-foreground mb-5 leading-[1.08]">
-              Engineering Portfolio
+              <SplitReveal triggerOnScroll={false}>
+                <span>Engineering Portfolio</span>
+              </SplitReveal>
             </h1>
             <p className="text-base sm:text-xl text-muted-foreground leading-relaxed max-w-2xl">
               A curated selection of robust web and enterprise applications I&apos;ve developed, from multi-store retail ERPs to mission-critical corporate platforms.
@@ -76,44 +78,9 @@ export default function PortfolioListingPage() {
           </div>
         </div>
 
-        {/* Grid Section */}
-        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {projectsData.map((project, idx) => (
-            <ProjectCard key={project.slug} project={project} index={idx} />
-          ))}
-
-          {/* Blurred "More Projects" Card */}
-          <TiltCard maxTilt={5}>
-            <div className="group relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-2xl border border-dashed border-border/80 bg-surface/30 transition-colors hover:bg-surface/50 hover:border-brand/40 cursor-default">
-              {/* Blurred Background Skeleton */}
-              <div className="absolute inset-0 pointer-events-none select-none opacity-20 filter blur-[3px] transition-opacity duration-300 group-hover:opacity-35">
-                <div className="relative aspect-[4/3] w-full bg-muted/60" />
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="h-2 w-12 rounded-full bg-foreground/20 mb-4" />
-                  <div className="h-5 w-3/4 rounded-md bg-foreground/30 mb-3" />
-                  <div className="h-3 w-full rounded-md bg-foreground/20 mb-2" />
-                  <div className="h-3 w-5/6 rounded-md bg-foreground/20 mb-6" />
-                  <div className="mt-auto flex gap-2 pt-4 border-t border-border/50">
-                    <div className="h-6 w-16 rounded-md bg-foreground/20" />
-                    <div className="h-6 w-16 rounded-md bg-foreground/20" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Overlay Content */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
-                <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-background/90 backdrop-blur-md shadow-md border border-border/70 text-muted-foreground transition-colors duration-500 motion-safe:group-hover:scale-110 group-hover:text-brand group-hover:border-brand/40 group-hover:shadow-xl">
-                  <span className="text-2xl font-light leading-none">+</span>
-                </div>
-                <h3 className="font-display text-xl font-bold tracking-tight text-foreground mb-2">
-                  And Private Internal Systems
-                </h3>
-                <p className="text-sm text-muted-foreground max-w-[240px] leading-relaxed">
-                  Several ERP, logistics, and healthcare codebases are governed by non-disclosure agreements.
-                </p>
-              </div>
-            </div>
-          </TiltCard>
+        {/* Filterable Grid Section */}
+        <div className="mt-12">
+          <PortfolioFilterGrid projects={projectsData} />
         </div>
 
         {/* CTA Section */}

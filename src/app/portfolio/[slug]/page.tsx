@@ -17,6 +17,7 @@ import { ProjectNavigation } from "@/components/portfolio/ProjectNavigation";
 import { TechStackIcon } from "@/components/portfolio/TechStackIcon";
 import { TiltCard } from "@/components/interactive/TiltCard";
 import { Magnetic } from "@/components/interactive/Magnetic";
+import { SplitReveal } from "@/components/interactive/SplitReveal";
 import { Metadata } from "next";
 
 type Props = {
@@ -90,7 +91,9 @@ export default async function ProjectDetailsPage({ params }: Props) {
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-foreground mb-4 leading-[1.08]">
-              {project.title}
+              <SplitReveal triggerOnScroll={false}>
+                <span>{project.title}</span>
+              </SplitReveal>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
               {project.shortDescription}

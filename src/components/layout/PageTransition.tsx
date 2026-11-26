@@ -28,10 +28,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={`min-h-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`min-h-full transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         transitionStage === "enter"
-          ? "opacity-0 translate-y-3 filter blur-[2px]"
-          : "opacity-100 translate-y-0 filter-none"
+          ? "opacity-0 translate-y-2"
+          : "opacity-100 translate-y-0"
       }`}
     >
       {displayChildren}

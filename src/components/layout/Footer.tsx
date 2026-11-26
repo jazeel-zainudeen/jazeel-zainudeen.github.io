@@ -312,7 +312,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="rule-t mt-14 flex flex-col items-center justify-between gap-3 pt-6 text-xs text-muted-foreground sm:flex-row">
+        <div className="mt-16 overflow-hidden border-t border-border/70 pt-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="select-none font-display text-[clamp(2.75rem,9vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.045em] text-foreground/90">
+              JAZEEL<span className="text-muted-foreground/40">.DEV</span>
+            </div>
+            <a
+              href="#top"
+              onMouseEnter={playHover}
+              onClick={playPop}
+              data-cursor="TOP"
+              className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/60 px-4 py-2 font-mono text-[0.68rem] uppercase tracking-widest text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+            >
+              <span>Back to top</span>
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="rule-t mt-8 flex flex-col items-center justify-between gap-3 pt-6 text-xs text-muted-foreground sm:flex-row">
           <p>© 2026 Jazeel Zainudeen. All rights reserved.</p>
           <p>Personal portfolio — designed &amp; maintained by me.</p>
         </div>

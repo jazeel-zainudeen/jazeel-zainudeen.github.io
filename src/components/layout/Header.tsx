@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { TawkButton } from "@/components/ui/TawkButton";
 import { Magnetic } from "@/components/interactive/Magnetic";
 import { RollingText } from "@/components/interactive/RollingText";
@@ -12,6 +13,8 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
+  const pathname = usePathname();
+  const isPortfolioRoute = pathname?.startsWith("/portfolio");
   const { playHover, playPop } = useSound();
 
   useEffect(() => {
@@ -112,9 +115,15 @@ export function Header() {
             <Link
               href="/portfolio"
               onMouseEnter={playHover}
-              className="font-display text-xs font-medium text-foreground transition-colors hover:text-brand"
+              className={cn(
+                "relative font-display text-xs font-medium transition-colors hover:text-foreground",
+                isPortfolioRoute ? "text-foreground font-semibold" : "text-muted-foreground"
+              )}
             >
               <RollingText text="Work" />
+              {isPortfolioRoute && (
+                <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-brand" />
+              )}
             </Link>
             <Link
               href="/#faq"
@@ -126,16 +135,8 @@ export function Header() {
           </nav>
 
           {/* Right Actions: Sound Toggle + CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3">
             <SoundToggle />
-
-            <Link
-              href="/portfolio"
-              onMouseEnter={playHover}
-              className="font-display text-xs font-medium text-foreground transition-colors hover:text-brand"
-            >
-              <RollingText text="Portfolio" />
-            </Link>
 
             <Magnetic strength={0.3}>
               <TawkButton

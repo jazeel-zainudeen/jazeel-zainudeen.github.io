@@ -7,6 +7,7 @@ import { SmoothScroll } from "@/components/interactive/SmoothScroll";
 import { CustomCursor } from "@/components/interactive/CustomCursor";
 import { ScrollProgressBar } from "@/components/interactive/ScrollProgressBar";
 import { NoiseOverlay } from "@/components/interactive/NoiseOverlay";
+import { Preloader } from "@/components/interactive/Preloader";
 import { SoundProvider } from "@/components/interactive/SoundEffects";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { cn } from "@/lib/utils";
@@ -209,6 +210,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-brand/20 selection:text-brand">
         <SoundProvider>
+          <Preloader />
           <SmoothScroll>
             <ScrollProgressBar />
             <NoiseOverlay />

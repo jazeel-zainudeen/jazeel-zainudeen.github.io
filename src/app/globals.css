@@ -154,6 +154,20 @@
   .rule-t {
     border-top: var(--rule);
   }
+
+  .bg-grid-editorial {
+    background-image:
+      linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-ink {
+    background-image:
+      linear-gradient(to right, rgba(250, 250, 252, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(250, 250, 252, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
 }
 
 /* International Phone Input & Portal Dropdown Styles */
